@@ -14,3 +14,11 @@ export type Transaction = {
   customerName: string;
   date: string;
 };
+
+export type Notification = {
+  id: string;
+  title: string;
+  message: string;
+  date: string;
+  read: boolean;
+};

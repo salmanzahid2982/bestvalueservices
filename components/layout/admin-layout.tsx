@@ -28,7 +28,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const pathname = usePathname();
   const unreadCount = useStore((state) => state.notifications.filter((n) => !n.read).length);
 
-  if (pathname === "/login" || pathname === "/signup") {
+  if (pathname === "/login" || pathname === "/signup" || pathname === "/forgot") {
     return <>{children}</>;
   }
 
@@ -60,7 +60,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 lg:pl-64">
+      <main className="flex-1 lg:pl-64 flex flex-col">
         <header className="sticky top-0 z-20 flex h-16 items-center gap-4 border-b bg-background/95 px-6 backdrop-blur supports-[backdrop-filter]:bg-background/60">
           <Sheet>
             <SheetTrigger asChild>
@@ -102,9 +102,34 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               )}
             </Button>
           </Link>
-          <div className="h-8 w-8 rounded-full bg-muted border" />
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="relative h-8 w-8 rounded-full bg-primary/10">
+                <User className="h-4 w-4 text-primary" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56" align="end" forceMount>
+              <DropdownMenuLabel className="font-normal">
+                <div className="flex flex-col space-y-1">
+                  <p className="text-sm font-medium leading-none">Admin User</p>
+                  <p className="text-xs leading-none text-muted-foreground">admin@example.com</p>
+                </div>
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                <Link href="/profile">Edit Profile</Link>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem className="text-red-600" asChild>
+                <Link href="/login">
+                  <LogOut className="mr-2 h-4 w-4" />
+                  Log out
+                </Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </header>
-        <div className="p-8">{children}</div>
+        <div className="p-8 flex-1">{children}</div>
       </main>
     </div>
   );

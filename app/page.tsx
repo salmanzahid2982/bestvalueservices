@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
-import { Phone, Mail, MapPin, Star, CheckCircle, ArrowRight, Truck, Wrench, Zap, Droplets, ShoppingBag, Home, Smartphone, ShieldCheck, Award, Users, Clock, Menu, X, Sun, Moon, Sparkles as SparklesIcon, MessageCircle } from 'lucide-react'
+import { Phone, Mail, MapPin, Star, CheckCircle, ArrowRight, Zap, Droplets, ShieldCheck, Award, Users, Clock, Menu, X, Sun, Moon, Sparkles as SparklesIcon, MessageCircle } from 'lucide-react'
 import { useRef, useState, useEffect, useMemo } from 'react'
 import { FaPhoneAlt, FaWhatsapp } from 'react-icons/fa'
 import { Canvas, useFrame } from '@react-three/fiber'
@@ -106,11 +106,11 @@ const HomePage = () => {
         <div className="container mx-auto px-6 flex justify-between items-center">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg transform rotate-3 hover:rotate-0 transition-all duration-300">
-              <SparklesIcon className="text-white w-6 h-6" />
+              <Droplets className="text-white w-6 h-6" />
             </div>
             <div className={`flex flex-col leading-none ${isScrolled || isMenuOpen ? (isDark ? 'text-white' : 'text-gray-800') : 'text-white'}`}>
               <span className="font-bold text-xl tracking-tight">Comfort</span>
-              <span className={`text-xs font-bold tracking-widest uppercase ${isScrolled || isMenuOpen ? (isDark ? 'text-cyan-400' : 'text-cyan-600') : 'text-cyan-200'}`}>Home Services</span>
+              <span className={`text-xs font-bold tracking-widest uppercase ${isScrolled || isMenuOpen ? (isDark ? 'text-cyan-400' : 'text-cyan-600') : 'text-cyan-200'}`}>Tank Cleaning</span>
             </div>
           </div>
           
@@ -188,13 +188,20 @@ const HomePage = () => {
           initial="initial"
           animate="animate"
         >
+          <motion.div
+            variants={fadeInUp}
+            className="inline-flex items-center gap-2 bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-sm font-semibold px-4 py-2 rounded-full mb-6"
+          >
+            <Droplets className="w-4 h-4" /> #1 Water Tank Cleaning Service in Qadian
+          </motion.div>
+
           <motion.h1 
             className="text-5xl md:text-7xl font-bold mb-6 leading-tight"
             variants={fadeInUp}
           >
-            Professional Home{' '}
+            Clean Water Tanks,{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-300">
-              Utility Services
+              Healthy Family
             </span>
           </motion.h1>
           
@@ -202,7 +209,7 @@ const HomePage = () => {
             className="text-xl md:text-2xl mb-8 text-gray-200 max-w-3xl mx-auto leading-relaxed"
             variants={fadeInUp}
           >
-            Expert water tank cleaning, pest control, and home maintenance services with guaranteed quality and customer satisfaction.
+            Professional water tank cleaning with mechanized dewatering, high-pressure jet cleaning, and anti-bacterial treatment. Serving Qadian and surrounding areas.
           </motion.p>
           
           <motion.div 
@@ -215,7 +222,7 @@ const HomePage = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <Phone className="w-5 h-5" /> Contact Us
+              <Phone className="w-5 h-5" /> Book Cleaning Now
             </motion.button>
             <motion.button 
               className="px-8 py-4 border-2 border-white/20 backdrop-blur-sm text-white font-bold rounded-full text-lg hover:bg-white/10 hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(34,211,238,0.3)] transition-all duration-300"
@@ -223,8 +230,25 @@ const HomePage = () => {
               whileTap={{ scale: 0.95 }}
               onClick={() => scrollToSection('services')}
             >
-              View Services
+              Our Process
             </motion.button>
+          </motion.div>
+
+          {/* Stats Row */}
+          <motion.div
+            variants={fadeInUp}
+            className="mt-16 grid grid-cols-3 gap-6 max-w-2xl mx-auto"
+          >
+            {[
+              { value: "500+", label: "Tanks Cleaned" },
+              { value: "10+", label: "Years Experience" },
+              { value: "100%", label: "Satisfaction" },
+            ].map((stat, i) => (
+              <div key={i} className="text-center bg-white/10 backdrop-blur-sm rounded-2xl py-4 px-2 border border-white/20">
+                <div className="text-3xl font-bold text-cyan-300">{stat.value}</div>
+                <div className="text-sm text-gray-300 mt-1">{stat.label}</div>
+              </div>
+            ))}
           </motion.div>
         </motion.div>
 
@@ -267,10 +291,10 @@ const HomePage = () => {
             viewport={{ once: true }}
           >
             <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${isDark ? 'text-white' : 'text-gray-800'}`}>
-              About <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">Comfort Home</span>
+              About <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">Comfort Tank Cleaning</span>
             </h2>
             <p className={`text-xl max-w-3xl mx-auto ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
-              We are a trusted family business serving communities for over 10 years with exceptional home utility services.
+              A trusted family business serving Qadian and surrounding areas for over 10 years with professional water tank cleaning and sanitization services.
             </p>
           </motion.div>
 
@@ -281,13 +305,13 @@ const HomePage = () => {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <h3 className={`text-3xl font-bold mb-6 ${isDark ? 'text-white' : 'text-gray-800'}`}>Why Choose Comfort Home?</h3>
+              <h3 className={`text-3xl font-bold mb-6 ${isDark ? 'text-white' : 'text-gray-800'}`}>Why Choose Comfort Tank Cleaning?</h3>
               <div className="space-y-6">
                 {[
                   { icon: CheckCircle, title: "Licensed & Insured", desc: "Fully licensed professionals with comprehensive insurance coverage" },
-                  { icon: Users, title: "Experienced Team", desc: "Over 10 years of experience in home utility services" },
-                  { icon: Award, title: "Quality Guarantee", desc: "100% satisfaction guarantee on all our services" },
-                  { icon: Clock, title: "24/7 Support", desc: "Round-the-clock customer support and emergency services" }
+                  { icon: Users, title: "Experienced Team", desc: "Over 10 years of expertise in water tank cleaning and sanitization" },
+                  { icon: Award, title: "Quality Guarantee", desc: "100% satisfaction guarantee — we re-clean for free if you're not happy" },
+                  { icon: Clock, title: "24/7 Support", desc: "Round-the-clock customer support and emergency cleaning services" }
                 ].map((item, index) => (
                   <motion.div 
                     key={index}
@@ -317,12 +341,20 @@ const HomePage = () => {
               viewport={{ once: true }}
             >
               <div className="relative bg-gradient-to-br from-blue-600 to-cyan-600 rounded-3xl p-8 text-white">
-                <h3 className="text-2xl font-bold mb-6">Our Mission</h3>
+                <h3 className="text-2xl font-bold mb-6">Why Tank Cleaning Matters</h3>
                 <p className="text-lg leading-relaxed mb-6">
-                  To provide exceptional home utility services that enhance the comfort, health, and well-being of our customers through professional, reliable, and eco-friendly solutions.
+                  Unclean water tanks are a hidden danger. Sludge, algae, bacteria, and sediment build up over time — contaminating your drinking water and causing diseases like typhoid, cholera, and gastroenteritis. Regular professional cleaning is essential for your family's health.
                 </p>
-                <div className="flex items-center gap-4">
-                  <div className="text-center">
+                <div className="grid grid-cols-3 gap-4 text-center">
+                  <div>
+                    <div className="text-3xl font-bold text-yellow-300">6mo</div>
+                    <div className="text-sm">Recommended Frequency</div>
+                  </div>
+                  <div>
+                    <div className="text-3xl font-bold text-yellow-300">99%</div>
+                    <div className="text-sm">Bacteria Eliminated</div>
+                  </div>
+                  <div>
                     <div className="text-3xl font-bold text-yellow-300">24/7</div>
                     <div className="text-sm">Support</div>
                   </div>
@@ -344,59 +376,50 @@ const HomePage = () => {
             viewport={{ once: true }}
           >
             <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${isDark ? 'text-white' : 'text-gray-800'}`}>
-              Our Premium <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">Services</span>
+              Our Tank Cleaning <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">Services</span>
             </h2>
             <p className={`text-xl max-w-3xl mx-auto ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
-              We offer a comprehensive range of home solutions tailored to your needs.
+              We offer complete water tank cleaning solutions for all tank types — overhead, underground, RCC, HDPE, and steel tanks.
             </p>
           </motion.div>
 
           <div className="space-y-24">
             {[
               {
-                id: "water-tank",
-                title: "Professional Water Tank Cleaning",
-                description: "Ensure your family's health with our mechanized dewatering, sludge removal, and high-pressure cleaning services. We remove dirt, bacteria, and algae to provide you with crystal clear water.",
-                features: ["Mechanized Dewatering", "Sludge Removal", "High-Pressure Cleaning", "Anti-bacterial Spray"],
-                image: "/images/water-tank.jpg",
+                id: "overhead-tank",
+                title: "Overhead Water Tank Cleaning",
+                description: "We professionally clean rooftop and overhead tanks of all sizes. Our team uses high-pressure jet machines to remove dirt, algae, and sludge. After cleaning, the tank is disinfected with food-grade anti-bacterial spray to ensure safe, pure water for your family.",
+                features: ["High-Pressure Jet Cleaning", "Sludge & Sediment Removal", "Anti-Bacterial Disinfection", "Tank Inspection Report"],
+                image: "/images/tank1.jpg",
                 icon: Droplets,
                 reverse: false
               },
               {
-                id: "shifting",
-                title: "Home Shifting & Moving Services",
-                description: "Relocating? We make moving hassle-free. From packing your delicate items to safely transporting furniture and appliances, our experienced team handles everything with care.",
-                features: ["Professional Packing", "Safe Transportation", "Loading & Unloading", "Furniture Assembly"],
-                image: "/images/shifting.jpg",
-                icon: Truck,
-                reverse: true
-              },
-              {
-                id: "repair",
-                title: "Appliance Repair & Maintenance",
-                description: "Don't let a broken fridge or washing machine disrupt your routine. Our skilled technicians provide quick and reliable repairs for all major brands of household appliances.",
-                features: ["Refrigerator Repair", "Washing Machine Fix", "Microwave Service", "Genuine Spare Parts"],
-                image: "/images/repair.jpg",
-                icon: Wrench,
-                reverse: false
-              },
-              {
-                id: "utility",
-                title: "Electrical & Plumbing Solutions",
-                description: "From fixing electrical fractures and wiring to resolving plumbing leaks and water solutions. We handle geyser installation, tap repairs, and complete home utility maintenance.",
-                features: ["Wiring & Switchboard", "Geyser Repair", "Leakage Fixes", "Pipe Fitting"],
-                image: "/images/utility.jpg",
+                id: "underground-tank",
+                title: "Underground Sump Tank Cleaning",
+                description: "Underground sumps and sump tanks collect heavy sediment, rust, and bacteria over time. We use mechanized dewatering pumps to drain your tank completely, then scrub and jet-clean all walls, floors, and corners before applying a sanitizing treatment.",
+                features: ["Mechanized Dewatering", "Complete Sludge Extraction", "Wall & Floor Scrubbing", "Post-Clean Sanitization"],
+                image: "/images/tank2.jpg",
                 icon: Zap,
                 reverse: true
               },
               {
-                id: "buysell",
-                title: "Buy & Sell Used Appliances",
-                description: "Want to upgrade? Sell your old fridge, washing machine, or other gadgets at the best price. We also offer quality checked used appliances for sale.",
-                features: ["Best Value for Old Items", "Instant Payment", "Quality Checked Sales", "Doorstep Pickup"],
-                image: "/images/buysell.jpg",
-                icon: ShoppingBag,
+                id: "disinfection",
+                title: "Anti-Bacterial Treatment & Disinfection",
+                description: "After every cleaning, we apply a certified food-grade anti-bacterial and anti-algae solution to all interior surfaces. This kills 99.9% of bacteria, prevents algae regrowth, and keeps your water safe for 6 months. Safe for drinking water — no harmful chemicals.",
+                features: ["Food-Grade Chemicals Only", "99.9% Bacteria Elimination", "Algae Prevention Coating", "Certificate Provided"],
+                image: "/images/tank3.jpg",
+                icon: ShieldCheck,
                 reverse: false
+              },
+              {
+                id: "inspection",
+                title: "Tank Inspection & Water Quality Check",
+                description: "Not sure when your tank was last cleaned? We offer a free visual inspection and water quality check. Our team inspects for cracks, leaks, sediment buildup, and contamination — and gives you a full report with recommended action. Transparency is our promise.",
+                features: ["Free Visual Inspection", "Sediment & Algae Check", "Crack & Leak Detection", "Written Report Provided"],
+                 image: "/images/tank4.jpg",
+                icon: Award,
+                reverse: true
               }
             ].map((service, index) => (
               <motion.div
@@ -436,16 +459,54 @@ const HomePage = () => {
                       </div>
                     ))}
                   </div>
-
-                  {/* <motion.button 
-                    onClick={() => setIsContactModalOpen(true)}
-                    className="inline-flex items-center gap-2 px-8 py-4 bg-gray-900 text-white rounded-full font-bold hover:bg-blue-600 transition-colors mt-4"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <Phone className="w-5 h-5" /> Book Service
-                  </motion.button> */}
                 </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Cleaning Process Section */}
+      <section className={`py-20 transition-colors duration-300 ${isDark ? 'bg-slate-900' : 'bg-blue-50'}`}>
+        <div className="container mx-auto px-6">
+          <motion.div
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${isDark ? 'text-white' : 'text-gray-800'}`}>
+              Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">Cleaning Process</span>
+            </h2>
+            <p className={`text-xl max-w-3xl mx-auto ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
+              A systematic 6-step process that guarantees a thoroughly clean and bacteria-free tank every time.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              { step: "01", title: "Inspection", desc: "Our team arrives and inspects the tank for size, type, buildup level, and any structural issues." },
+              { step: "02", title: "Dewatering", desc: "We use motorized pumps to completely drain all water from your tank safely and efficiently." },
+              { step: "03", title: "Sludge Removal", desc: "All sediment, sludge, and debris at the bottom and corners are manually and mechanically removed." },
+              { step: "04", title: "Jet Cleaning", desc: "High-pressure water jets are used to scrub every wall, corner, and surface of the tank interior." },
+              { step: "05", title: "Disinfection", desc: "Food-grade anti-bacterial and anti-algae solution is applied to all surfaces and left to work." },
+              { step: "06", title: "Refill & Report", desc: "Tank is refilled and a completion report is handed to you with the next recommended cleaning date." },
+            ].map((item, index) => (
+              <motion.div
+                key={index}
+                className={`relative p-6 rounded-2xl border ${isDark ? 'bg-slate-800 border-slate-700' : 'bg-white border-gray-100 shadow-md'}`}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1, duration: 0.6 }}
+                viewport={{ once: true }}
+              >
+                <div className="text-5xl font-black text-cyan-500/20 absolute top-4 right-6">{item.step}</div>
+                <div className="w-12 h-12 mb-4 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                  {item.step}
+                </div>
+                <h3 className={`text-xl font-bold mb-3 ${isDark ? 'text-white' : 'text-gray-800'}`}>{item.title}</h3>
+                <p className={`${isDark ? 'text-gray-400' : 'text-gray-600'}`}>{item.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -463,10 +524,10 @@ const HomePage = () => {
             viewport={{ once: true }}
           >
             <h2 className={`text-4xl md:text-5xl font-bold mb-6 ${isDark ? 'text-white' : 'text-gray-800'}`}>
-              Why Choose <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">Comfort Home</span>
+              Why Choose <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">Comfort Tank Cleaning</span>
             </h2>
             <p className={`text-xl max-w-3xl mx-auto ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
-              We combine experience, technology, and customer care to deliver unmatched service quality.
+              We combine experience, proper equipment, and care to deliver the cleanest tanks in the region.
             </p>
           </motion.div>
 
@@ -475,22 +536,22 @@ const HomePage = () => {
               { 
                 icon: Award, 
                 title: "Certified Professionals", 
-                desc: "Licensed and trained experts with years of experience"
+                desc: "Licensed and trained experts with years of tank cleaning experience"
               },
               { 
                 icon: CheckCircle, 
                 title: "Quality Guarantee", 
-                desc: "100% satisfaction guarantee on all our services"
+                desc: "100% satisfaction guarantee — free re-clean if you're not satisfied"
               },
               { 
                 icon: Users, 
                 title: "Customer Focused", 
-                desc: "Personalized service tailored to your specific needs"
+                desc: "Flexible scheduling, no mess left behind, always on time"
               },
               { 
                 icon: Clock, 
                 title: "24/7 Support", 
-                desc: "Round-the-clock customer support and emergency services"
+                desc: "Round-the-clock support and emergency tank cleaning available"
               }
             ].map((item, index) => (
               <motion.div
@@ -525,28 +586,28 @@ const HomePage = () => {
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-6">What Our Clients Say</h2>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Don't just take our word for it. Here's what our satisfied customers have to say about our services.
+              Don't just take our word for it. Here's what our satisfied customers have to say about our tank cleaning services.
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                name: "Jagtar Sing",
-                role: "Homeowner",
-                content: "The water tank cleaning service was exceptional. The team was professional, punctual, and left everything spotless. Highly recommended!",
+                name: "Jagtar Singh",
+                role: "Homeowner, Qadian",
+                content: "The water tank cleaning service was exceptional. The team was professional, punctual, and left everything spotless. Our water quality improved immediately!",
                 rating: 5
               },
               {
                 name: "Mubarak Khan",
                 role: "Property Manager",
-                content: "We use Comfort Home for all our properties. Their pest control and maintenance services are reliable and effective.",
+                content: "We use Comfort Tank Cleaning for all our properties. Their thorough cleaning process and anti-bacterial treatment gives us complete peace of mind.",
                 rating: 5
               },
               {
                 name: "Aisha Verma",
                 role: "Restaurant Owner",
-                content: "Outstanding service! They handled our emergency plumbing issue quickly and efficiently. Great customer support.",
+                content: "Outstanding service! They cleaned our underground sump tank completely — removed years of sludge. The report they provided was very professional.",
                 rating: 5
               }
             ].map((testimonial, index) => (
@@ -622,15 +683,15 @@ const HomePage = () => {
             <div>
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-xl flex items-center justify-center shadow-lg">
-                  <SparklesIcon className="text-white w-6 h-6" />
+                  <Droplets className="text-white w-6 h-6" />
                 </div>
                 <div className="flex flex-col leading-none text-white">
                   <span className="font-bold text-xl tracking-tight">Comfort</span>
-                  <span className="text-xs font-bold tracking-widest uppercase text-cyan-400">Home Services</span>
+                  <span className="text-xs font-bold tracking-widest uppercase text-cyan-400">Tank Cleaning</span>
                 </div>
               </div>
               <p className="text-gray-400 mb-6">
-                Your trusted partner for professional home utility services. Making homes cleaner, safer, and more comfortable.
+                Your trusted partner for professional water tank cleaning. Making water cleaner, safer, and healthier for your family.
               </p>
             </div>
 
@@ -644,6 +705,16 @@ const HomePage = () => {
                     </button>
                   </li>
                 ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-lg font-bold mb-6">Our Services</h4>
+              <ul className="space-y-3 text-gray-400">
+                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-cyan-400" /> Overhead Tank Cleaning</li>
+                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-cyan-400" /> Underground Sump Cleaning</li>
+                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-cyan-400" /> Anti-Bacterial Treatment</li>
+                <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-cyan-400" /> Tank Inspection</li>
               </ul>
             </div>
 
@@ -670,7 +741,7 @@ const HomePage = () => {
           </div>
 
           <div className="border-t border-gray-800 pt-8 text-center text-gray-500">
-            <p>&copy; {new Date().getFullYear()} Home Services Qadian. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} Comfort Tank Cleaning, Qadian. All rights reserved.</p>
           </div>
         </div>
       </footer>
@@ -724,9 +795,9 @@ const HomePage = () => {
 
               <div className="text-center mb-8 relative">
                 <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center shadow-lg transform rotate-3 group-hover:rotate-0 transition-all duration-300">
-                  <Phone className="w-10 h-10 text-white" />
+                  <Droplets className="w-10 h-10 text-white" />
                 </div>
-                <h3 className="text-3xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-cyan-600">Get in Touch</h3>
+                <h3 className="text-3xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-cyan-600">Book a Cleaning</h3>
                 <p className={`text-lg ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>We're just a call away!</p>
               </div>
 
